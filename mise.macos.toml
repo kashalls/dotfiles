@@ -7,4 +7,13 @@ machine = "macos"
 
 # Runs after the dotfiles phase so the Brewfile symlink exists on first run.
 [bootstrap.hooks.post-dotfiles]
-run = "brew bundle install --no-upgrade --file=$HOME/.config/homebrew/Brewfile"
+run = '''
+set -eu
+brew bundle install --no-upgrade --file="$HOME/.config/homebrew/Brewfile"
+if ! helm plugin list | grep -q '^diff[[:space:]]'; then
+    arch="$(uname -m)"
+    case "$arch" in x86_64) arch=amd64 ;; aarch64) arch=arm64 ;; esac
+    helm plugin install --keyring "$HOME/.dotfiles/keys/helm-diff.asc" \
+        "https://github.com/databus23/helm-diff/releases/latest/download/helm-diff-macos-$arch.tgz"
+fi
+'''

@@ -26,4 +26,10 @@ if [ -z "$BREW" ]; then
 fi
 eval "$("$BREW" shellenv sh)"
 brew bundle install --no-upgrade --file="$HOME/.config/homebrew/Brewfile"
+if ! helm plugin list | grep -q '^diff[[:space:]]'; then
+    arch="$(uname -m)"
+    case "$arch" in x86_64) arch=amd64 ;; aarch64) arch=arm64 ;; esac
+    helm plugin install --keyring "$HOME/.dotfiles/keys/helm-diff.asc" \
+        "https://github.com/databus23/helm-diff/releases/latest/download/helm-diff-linux-$arch.tgz"
+fi
 '''
