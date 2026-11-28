@@ -12,6 +12,8 @@ My dotfiles managed by [mise](https://mise.jdx.dev/dotfiles.html).
 - `home/` - the dotfile sources. Plain files are symlinked into `$HOME`;
   `*.tmpl` files are rendered with the mise (Tera) template engine
   (`~/.gitconfig` and the agent instructions).
+- `keys/` - pinned public keys the hooks verify downloads against (the
+  helm-diff release key).
 
 ## Machines
 
