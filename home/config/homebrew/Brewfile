@@ -1,6 +1,4 @@
 tap "controlplaneio-fluxcd/tap", trusted: true
-tap "fluxcd/tap", trusted: true
-tap "siderolabs/tap", trusted: true
 tap "utkuozdemir/pv-migrate", trusted: true
 # Simple, modern, secure file encryption
 brew "age"
@@ -24,6 +22,8 @@ brew "cosign"
 brew "direnv"
 # Tool for exploring each layer in a docker image
 brew "dive"
+# Open and extensible continuous delivery solution for Kubernetes
+brew "fluxcd"
 # Command-line fuzzy finder written in Go
 brew "fzf"
 # GNU compiler collection
@@ -80,20 +80,16 @@ brew "starship"
 brew "stern"
 # Configuration helper for talos clusters
 brew "talhelper"
+# CLI for out-of-band management of Kubernetes nodes created by Talos
+brew "talosctl"
 # Terminal multiplexer
 brew "tmux"
 # Modern watch command
 brew "viddy"
-# JavaScript package manager
-brew "yarn"
 # Process YAML, JSON, XML, CSV and properties documents from the CLI
 brew "yq"
 # Flux MCP Server
 brew "controlplaneio-fluxcd/tap/flux-operator-mcp", trusted: true
-# Flux CLI
-brew "fluxcd/tap/flux"
-# CLI for out-of-band management of Kubernetes nodes created by Talos
-brew "siderolabs/tap/talosctl"
 # Persistent volume migration plugin for Kubernetes
 brew "utkuozdemir/pv-migrate/pv-migrate", link: false
 # Persistent volume migration plugin for Kubernetes
@@ -115,5 +111,4 @@ krew "moco"
 krew "netshoot/netshoot"
 krew "rook-ceph"
 krew "view-secret"
-npm "corepack"
 npm "pnpm"
