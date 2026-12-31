@@ -28,6 +28,8 @@ fi
 
 export PATH="${KREW_ROOT:-$HOME/.krew}/bin:$PATH"
 
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
+
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
