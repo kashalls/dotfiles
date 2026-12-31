@@ -25,7 +25,7 @@ My dotfiles managed by [mise](https://mise.jdx.dev/dotfiles.html).
 
 `wsl` is layered on top of `linux`: it reuses the Linux Brewfile and hook and
 only overrides `machine`, which the templates use for WSL-specific bits
-(`ssh.exe`, 1Password `op-ssh-sign-wsl.exe`).
+(`ssh.exe`, file-based git signing key).
 
 The machine is pinned once per host in `~/.config/mise/miserc.toml` (untracked):
 

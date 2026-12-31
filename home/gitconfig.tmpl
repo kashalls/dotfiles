@@ -1,12 +1,16 @@
 [user]
     name = {{ vars.git_name }}
     email = {{ vars.git_email }}
+{%- if vars.machine == "wsl" %}
+    signingkey = ~/.ssh/git_signing.pub
+{%- else %}
     signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPZh6Rn2tQ5jbxP/TJXQTdxFymMuwSySThx/Xv6B40uv
+{%- endif %}
 [gpg]
     format = ssh
 {%- if vars.machine == "wsl" %}
 [gpg "ssh"]
-    program = /mnt/c/Users/jordp/AppData/Local/Microsoft/WindowsApps/op-ssh-sign-wsl.exe
+    allowedSignersFile = ~/.ssh/allowed_signers
 {%- endif %}
 [format]
     signOff = true

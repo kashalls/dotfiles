@@ -5,4 +5,8 @@ complete -F __start_kubectl k
 alias ssh="ssh.exe"
 alias ssh-add='ssh-add.exe'
 alias op=op.exe
+
+if [ -f ~/.ssh/git_signing ] && ! command ssh-add -T ~/.ssh/git_signing.pub >/dev/null 2>&1; then
+    command ssh-add -q ~/.ssh/git_signing
+fi
 {%- endif %}
