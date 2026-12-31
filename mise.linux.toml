@@ -25,6 +25,11 @@ if [ -z "$BREW" ]; then
     exit 0
 fi
 eval "$("$BREW" shellenv sh)"
+# brew bundle needs the krew indexes in place before it installs krew plugins.
+command -v kubectl-krew >/dev/null || brew install krew
+kubectl-krew update
+kubectl-krew index list | grep -q '^netshoot[[:space:]]' ||
+    kubectl-krew index add netshoot https://github.com/nilic/kubectl-netshoot.git
 brew bundle install --no-upgrade --file="$HOME/.config/homebrew/Brewfile"
 if ! helm plugin list | grep -q '^diff[[:space:]]'; then
     arch="$(uname -m)"
