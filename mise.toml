@@ -24,7 +24,9 @@ git_email = "git@ok8.sh"
 "~/.config/agents/AGENTS.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md.tmpl", mode = "template" }
 "~/.claude/CLAUDE.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md.tmpl", mode = "template" }
 "~/.codex/AGENTS.md" = { source = "~/.dotfiles/home/config/agents/AGENTS.md.tmpl", mode = "template" }
-"~/.claude/settings.json" = { source = "~/.dotfiles/home/claude/settings.json", mode = "symlink" }
+# Claude Code and atuin write to this file, so merge only the keys in the
+# source; hooks, model and other app-written keys stay per machine.
+"~/.claude/settings.json/shared" = { source = "~/.dotfiles/home/claude/settings.json", merge = true }
 # Each mise.<machine>.toml overlay symlinks only itself into ~/.config/mise,
 # so hosts don't carry the other machines' overlays.
 "~/.config/mise/config.toml" = { source = "~/.dotfiles/mise.toml", mode = "symlink" }
